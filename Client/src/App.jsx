@@ -1,34 +1,15 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import EditStock from "./pages/EditStock";
-import Login from "./pages/Login";
-import AdminDashboard from "./pages/AdminDashboard";
-import AddStock from "./pages/AddStock";
-import ManageStocks from "./pages/ManageStocks";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import AppRoutes from "./routes/AppRoutes";
 
-function App() {
-
+export default function App() {
   return (
-
-    <Router>
-
-      <Routes>
-
-        <Route path="/" element={<Login />} />
-
-        <Route path="/admin" element={<AdminDashboard />} />
-
-        <Route path="/admin/add-stock" element={<AddStock />} />
-
-        <Route path="/admin/stocks" element={<ManageStocks />} />
-        
-        <Route path="/admin/edit-stock/:id" element={<EditStock />} />
-        
-      </Routes>
-
-    </Router>
-
+    <div className="min-vh-100 d-flex flex-column">
+      <Navbar />
+      <main className="flex-grow-1">
+        <AppRoutes />
+      </main>
+      <Footer />
+    </div>
   );
-
 }
-
-export default App;
